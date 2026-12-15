@@ -21,12 +21,12 @@
       "scenario_id": "SCN-E3-CONS",
       "run_number": 1,
       "batch_id": "BATCH-GRP-06-SCN-E3-CONS-R01",
-      "status": "SKIPPED_ALREADY_COMPLETED",
-      "run_dir": "C:\\Semester5-SDT\\Data Workflow\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-06\\SCN-E3-CONS\\run_01"
+      "status": "COMPLETED",
+      "run_dir": "C:\\Users\\LENOVO\\Documents\\SDT\\Data Processing Workflow\\UAS\\DPW-Pertemuan-14-GRP-06\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-06\\SCN-E3-CONS\\run_01"
     }
   ],
   "export_files": {
-    "experiment_results_json": "C:\\Semester5-SDT\\Data Workflow\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-06\\experiment_results.json",
-    "experiment_summary_csv": "C:\\Semester5-SDT\\Data Workflow\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-06\\experiment_summary.csv"
+    "experiment_results_json": "C:\\Users\\LENOVO\\Documents\\SDT\\Data Processing Workflow\\UAS\\DPW-Pertemuan-14-GRP-06\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-06\\experiment_results.json",
+    "experiment_summary_csv": "C:\\Users\\LENOVO\\Documents\\SDT\\Data Processing Workflow\\UAS\\DPW-Pertemuan-14-GRP-06\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-06\\experiment_summary.csv"
   }
 }

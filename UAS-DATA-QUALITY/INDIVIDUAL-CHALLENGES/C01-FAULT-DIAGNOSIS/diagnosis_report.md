@@ -1,69 +1,73 @@
-# C01 — Fault Diagnosis GRP-06
+# CHALLENGE OBSERVATION & EXECUTION LOG — C01 (FAULT DIAGNOSIS)
 
-## Identitas percobaan
+- **Student ID (NIM):** `3324600027` (`Zarah Berliana Erinawati`)
+- **Group ID:** `GRP-06` | **Member Slot:** `M4`
+- **Challenge ID:** `C01`
+- **Dataset ID:** `DS-GRP-06` (`500` record, canonical SHA-256: `8ad1bc9822c99614f1385cd2797dfb633ac3ab2c39569d1ae66bbee3ff30ac42`)
+- **Tanggal & Waktu Eksekusi (UTC):** `2026-12-15T00:24:40Z` (`E1`) & `2026-12-15T00:25:03Z` (`E3`)
+- **Infrastruktur Lokal:** `CampusFlow local copy (Docker / Python 3.12.10, validation mode)`
 
-- Kelompok: `GRP-06`
-- Dataset: `DS-GRP-06`
-- Member evidence teknis: `M1` — Sovia Wahyuningtyas (`3324600007`)
-- Dataset canonical SHA-256: `8ad1bc9822c99614f1385cd2797dfb633ac3ab2c39569d1ae66bbee3ff30ac42`
-- Mode: `validation`, `run_01`, 500 record
+---
 
-> Catatan: C01 adalah challenge individual. Hasil ini merupakan trial M1 di workspace kelompok. M2, M3, dan M4 tetap perlu menjalankan perintah yang sama di komputer masing-masing untuk evidence individual.
+## 1. Kondisi Awal & Perintah yang Dijalankan
+Folder kerja C01 dibersihkan terlebih dahulu agar hanya berisi hasil eksekusi `M4`, kemudian dijalankan `1` repetisi (`run_01`) untuk skenario `E1` dan `E3` menggunakan `--member-id M4` secara terisolasi:
 
-## Ringkasan hasil
+```powershell
+python -m experiments.run_experiment --group-id GRP-06 --dataset-path "UAS-DATA-QUALITY\01-ENVIRONMENT\generated\GRP-06\GRP-06_DS-GRP-06.csv" --scenario E1 --repetitions 1 --mode validation --output-root "UAS-DATA-QUALITY\INDIVIDUAL-CHALLENGES\C01-FAULT-DIAGNOSIS\work" --member-id M4
 
-| Skenario | Injected fault | Valid | Quarantine | TP | FN | Recall | Kesimpulan |
-|---|---:|---:|---:|---:|---:|---:|---|
-| E1 Accuracy | 75 | 453 | 47 | 47 | 28 | 0.6267 | Error aritmetika, enum, dan quantity tertangkap; fault semantik katalog masih lolos. |
-| E3 Consistency | 75 | 500 | 0 | 0 | 75 | 0.0000 | Semua konflik lintas-record lolos karena validator hanya memeriksa satu baris. |
+python -m experiments.run_experiment --group-id GRP-06 --dataset-path "UAS-DATA-QUALITY\01-ENVIRONMENT\generated\GRP-06\GRP-06_DS-GRP-06.csv" --scenario E3 --repetitions 1 --mode validation --output-root "UAS-DATA-QUALITY\INDIVIDUAL-CHALLENGES\C01-FAULT-DIAGNOSIS\work" --member-id M4 --resume
 
-## Analisis E1 — Accuracy
-
-Pada E1, validator mengkarantina 47 dari 75 record fault. Confusion matrix menunjukkan `TP=47`, `FN=28`, `FP=0`, dan `TN=425`. Precision dan specificity bernilai 1.0, sehingga record yang ditolak memang fault; masalahnya adalah sebagian fault tidak terdeteksi.
-
-Fault yang tertangkap adalah kesalahan yang dapat diperiksa dari satu record, seperti `total_amount` tidak sama dengan `quantity * unit_price`, nilai enum tidak valid, dan quantity di luar batas. Contoh bukti quarantine:
-
-```json
-{
-  "transaction_id": "TXN-20261127-D338Y",
-  "quantity": 1,
-  "unit_price": 10000.0,
-  "total_amount": 22500.0,
-  "error": "total_amount ... does not match quantity * unit_price"
-}
+python -c "import json; from pathlib import Path; [print(s, json.loads(Path(f'UAS-DATA-QUALITY/INDIVIDUAL-CHALLENGES/C01-FAULT-DIAGNOSIS/work/GRP-06/{s}/run_01/experiment_result.json').read_text())['ground_truth_comparison']['record_level_evaluation']['metrics']) for s in ('SCN-E1-ACC','SCN-E3-CONS')]"
 ```
 
-Sebanyak 28 fault lolos karena berupa kesalahan semantik, misalnya `E1_SEMANTIC_UNKNOWN_ITEM` dan `E1_SEMANTIC_PRICE_MISMATCH`. Nilai tersebut masih memenuhi tipe data dan kontrak dasar, tetapi tidak sesuai katalog menu/harga bisnis. Jika diteruskan ke Bronze/Silver/Gold, data dapat terlihat valid secara teknis tetapi menghasilkan laporan penjualan dan analisis harga yang salah.
+---
 
-## Analisis E3 — Consistency
+## 2. Expected vs Actual Result
+- **Expected:**
+  - `SCN-E1-ACC run_01`: `BatchValidator` mengkarantina fault sintaks/aritmetika (`recall` sekitar `~0.55–0.68`) namun meloloskan fault semantik katalog ke `valid_output.json`.
+  - `SCN-E3-CONS run_01`: menghasilkan `quarantine = 0` (`recall = 0.0`, `FN = 75`) karena validator baris-tunggal tidak mengecek duplikasi atau konflik relasional lintas-record.
+- **Actual:**
 
-Pada E3, terdapat 75 fault dan tidak ada satupun yang masuk quarantine. Hasilnya `TP=0`, `FN=75`, `quarantine=0`, dan `recall=0.0`.
+| Skenario | Batch ID | Injected Fault | Valid | Quarantine | Quarantine Rate | TP | FP | TN | FN | Precision | Recall | F1-Score | Accuracy |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `SCN-E1-ACC` (`run_01`) | `BATCH-GRP-06-SCN-E1-ACC-R01` | 75 | 453 | 47 | 9.4% | 47 | 0 | 425 | 28 | 1.0 | 0.6267 | 0.7705 | 0.944 |
+| `SCN-E3-CONS` (`run_01`) | `BATCH-GRP-06-SCN-E3-CONS-R01` | 75 | 500 | 0 | 0.0% | 0 | 0 | 425 | 75 | N/A | 0.0 | N/A | 0.85 |
 
-Penyebabnya adalah fault E3 memerlukan perbandingan antar-record atau referensi relasional: duplicate conflict, ketidaksesuaian nama stall, ketidaksesuaian mahasiswa-major, dan ketidaksesuaian menu-stall. `BatchValidator` yang digunakan pada percobaan ini hanya melakukan validasi per-record, sehingga setiap baris yang dilihat sendirian masih tampak memenuhi schema.
+---
 
-Contoh false negative: `transaction_id` `TXN-20261127-3G1SD` muncul lebih dari sekali dengan kombinasi mahasiswa, stall, menu, dan nilai transaksi yang berbeda. Karena pemeriksaan duplikasi dan konsistensi relasional belum dilakukan, kedua baris tetap masuk `valid_output.json`.
+## 3. Penjelasan Singkat & Diagnosis
+1. **Analisis E1 — Accuracy (`TP = 47`, `FN = 28`, `Recall = 0.6267`):**
+   - Komponen yang terlibat adalah `BatchValidator` (validasi schema Pydantic per-record) dan quarantine writer.
+   - Sebanyak `47` fault berhasil ditangkap ke `quarantine_output.json` (`Precision = 1.0`, `FP = 0`) karena melanggar aturan aritmetika/tipe/enum pada satu baris. Contoh payload quarantine pada `TXN-20261127-D338Y`:
+     ```json
+     {
+       "transaction_id": "TXN-20261127-D338Y",
+       "quantity": 1,
+       "unit_price": 10000.0,
+       "total_amount": 22500.0,
+       "error": "Value error, total_amount (22500.0) does not match quantity (1) * unit_price (10000.0) = 10000.0"
+     }
+     ```
+   - Sebanyak `28` fault lolos (`FN = 28`) karena berupa kesalahan semantik seperti `E1_SEMANTIC_UNKNOWN_ITEM` (mis. `TXN-20261127-W0OE8`) dan `E1_SEMANTIC_PRICE_MISMATCH` (mis. `TXN-20261127-KJSIF`). Secara tipe dan aritmetika lokal barisnya sah, tetapi tidak sesuai katalog menu/harga. Jika diteruskan ke layer Bronze/Silver/Gold, data salah harga atau item fiktif ikut teragregasi ke laporan penjualan.
 
-Dampak hilirnya adalah jumlah transaksi dapat terhitung ganda, agregasi pendapatan dapat berubah, relasi mahasiswa–jurusan dan menu–stall menjadi tidak dapat dipercaya, serta dashboard Gold dapat menyajikan insight yang keliru.
+2. **Analisis E3 — Consistency (`TP = 0`, `FN = 75`, `Recall = 0.0`):**
+   - Seluruh `75` fault E3 (`E3_DUPLICATE_CONFLICT`, `E3_STALL_NAME_MISMATCH`, `E3_STUDENT_MAJOR_MISMATCH`, `E3_MENU_STALL_MISMATCH`) lolos ke `valid_output.json` (`quarantine = 0`).
+   - Penyebabnya, `BatchValidator` mengevaluasi record secara terisolasi per baris, sehingga konflik lintas-record (seperti duplikasi `transaction_id` `TXN-20261127-3G1SD` atau ketidaksesuaian relasi stan–menu dan mahasiswa–jurusan) tidak terdeteksi.
+   - Konsekuensi hilirnya adalah potensi double-counting transaksi, distorsi metrik pendapatan per stan/jurusan di tabel Gold, serta penurunan integritas relasional di warehouse. Perbaikannya perlu validasi tingkat-dataset (uniqueness check + lookup tabel referensi) tanpa mengubah kode validator inti selama eksperimen.
 
-## Kesimpulan diagnosis
+---
 
-Komponen `BatchValidator` dan quarantine writer bekerja untuk fault yang terlihat dari satu record. Namun, coverage validasi belum mencakup business rule dan hubungan antar-record. Perbaikan yang tepat adalah menambahkan tahap validasi dataset-level setelah validasi schema, meliputi pemeriksaan uniqueness `transaction_id`, referensi katalog menu/harga/stall, dan konsistensi mahasiswa–major. File validator utama tidak diubah selama percobaan.
-
-## Evidence
-
-- [Execution log E1](work/GRP-06/SCN-E1-ACC/run_01/execution_log.txt)
-- [Combined experiment summary CSV](work/GRP-06/combined_experiment_summary.csv)
-- [Quarantine E1](work/GRP-06/SCN-E1-ACC/run_01/quarantine_output.json)
-- [Experiment result E1](work/GRP-06/SCN-E1-ACC/run_01/experiment_result.json)
-- [Execution log E3](work/GRP-06/SCN-E3-CONS/run_01/execution_log.txt)
-- [Quarantine E3](work/GRP-06/SCN-E3-CONS/run_01/quarantine_output.json)
-- [Experiment result E3](work/GRP-06/SCN-E3-CONS/run_01/experiment_result.json)
-- [Valid output E3](work/GRP-06/SCN-E3-CONS/run_01/valid_output.json)
-
-Log, JSON hasil, confusion matrix, dan quarantine adalah evidence utama C01. Screenshot terminal ditambahkan sebagai bukti proses eksekusi.
-
-## Screenshot evidence
-
-![Validasi Dataset A dan test Layer 1](evidence_data_batch_validation.png)
-
-![Metrik diagnosis C01](evidence_c01_metrics.png)
+## 4. Referensi Bukti & Checksum
+- **Log & Artifact Path:**
+  - `work/GRP-06/SCN-E1-ACC/run_01/execution_log.txt`
+  - `work/GRP-06/SCN-E1-ACC/run_01/quarantine_output.json`
+  - `work/GRP-06/SCN-E1-ACC/run_01/experiment_result.json`
+  - `work/GRP-06/SCN-E3-CONS/run_01/execution_log.txt`
+  - `work/GRP-06/SCN-E3-CONS/run_01/experiment_result.json`
+  - `work/GRP-06/SCN-E3-CONS/run_01/valid_output.json`
+  - `work/GRP-06/experiment_summary.csv`
+- **Dataset Canonical SHA-256:** `8ad1bc9822c99614f1385cd2797dfb633ac3ab2c39569d1ae66bbee3ff30ac42`
+- **Screenshot Evidence:**
+  - ![C01 E1](screenshoot_C01/evidence_c01_e1.png)
+  - ![C01 E3](screenshoot_C01/evidence_c01_e3.png)
+  - ![C01 Metrics](screenshoot_C01/evidence_c01_metrics.png)

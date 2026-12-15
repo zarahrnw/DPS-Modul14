@@ -21,40 +21,40 @@
       "scenario_id": "SCN-E4-TIME",
       "run_number": 1,
       "batch_id": "BATCH-GRP-06-SCN-E4-TIME-R01",
-      "status": "SKIPPED_ALREADY_COMPLETED",
-      "run_dir": "C:\\Semester5-SDT\\Data Workflow\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\SCN-E4-TIME\\run_01"
+      "status": "COMPLETED",
+      "run_dir": "C:\\Users\\LENOVO\\Documents\\SDT\\Data Processing Workflow\\UAS\\DPW-Pertemuan-14-GRP-06\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\SCN-E4-TIME\\run_01"
     },
     {
       "scenario_id": "SCN-E4-TIME",
       "run_number": 2,
       "batch_id": "BATCH-GRP-06-SCN-E4-TIME-R02",
-      "status": "SKIPPED_ALREADY_COMPLETED",
-      "run_dir": "C:\\Semester5-SDT\\Data Workflow\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\SCN-E4-TIME\\run_02"
+      "status": "COMPLETED",
+      "run_dir": "C:\\Users\\LENOVO\\Documents\\SDT\\Data Processing Workflow\\UAS\\DPW-Pertemuan-14-GRP-06\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\SCN-E4-TIME\\run_02"
     },
     {
       "scenario_id": "SCN-E4-TIME",
       "run_number": 3,
       "batch_id": "BATCH-GRP-06-SCN-E4-TIME-R03",
-      "status": "SKIPPED_ALREADY_COMPLETED",
-      "run_dir": "C:\\Semester5-SDT\\Data Workflow\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\SCN-E4-TIME\\run_03"
+      "status": "COMPLETED",
+      "run_dir": "C:\\Users\\LENOVO\\Documents\\SDT\\Data Processing Workflow\\UAS\\DPW-Pertemuan-14-GRP-06\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\SCN-E4-TIME\\run_03"
     },
     {
       "scenario_id": "SCN-E4-TIME",
       "run_number": 4,
       "batch_id": "BATCH-GRP-06-SCN-E4-TIME-R04",
-      "status": "SKIPPED_ALREADY_COMPLETED",
-      "run_dir": "C:\\Semester5-SDT\\Data Workflow\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\SCN-E4-TIME\\run_04"
+      "status": "COMPLETED",
+      "run_dir": "C:\\Users\\LENOVO\\Documents\\SDT\\Data Processing Workflow\\UAS\\DPW-Pertemuan-14-GRP-06\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\SCN-E4-TIME\\run_04"
     },
     {
       "scenario_id": "SCN-E4-TIME",
       "run_number": 5,
       "batch_id": "BATCH-GRP-06-SCN-E4-TIME-R05",
-      "status": "SKIPPED_ALREADY_COMPLETED",
-      "run_dir": "C:\\Semester5-SDT\\Data Workflow\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\SCN-E4-TIME\\run_05"
+      "status": "COMPLETED",
+      "run_dir": "C:\\Users\\LENOVO\\Documents\\SDT\\Data Processing Workflow\\UAS\\DPW-Pertemuan-14-GRP-06\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\SCN-E4-TIME\\run_05"
     }
   ],
   "export_files": {
-    "experiment_results_json": "C:\\Semester5-SDT\\Data Workflow\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\experiment_results.json",
-    "experiment_summary_csv": "C:\\Semester5-SDT\\Data Workflow\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\experiment_summary.csv"
+    "experiment_results_json": "C:\\Users\\LENOVO\\Documents\\SDT\\Data Processing Workflow\\UAS\\DPW-Pertemuan-14-GRP-06\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\experiment_results.json",
+    "experiment_summary_csv": "C:\\Users\\LENOVO\\Documents\\SDT\\Data Processing Workflow\\UAS\\DPW-Pertemuan-14-GRP-06\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-06\\experiment_summary.csv"
   }
 }

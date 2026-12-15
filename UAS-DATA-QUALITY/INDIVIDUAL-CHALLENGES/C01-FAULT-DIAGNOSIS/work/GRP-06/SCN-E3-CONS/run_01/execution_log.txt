@@ -1,7 +1,7 @@
-[2026-12-04T02:14:08Z] START GRP-06-SCN-E3-CONS run=1 batch_id=BATCH-GRP-06-SCN-E3-CONS-R01
+[2026-12-15T00:25:03Z] START GRP-06-SCN-E3-CONS run=1 batch_id=BATCH-GRP-06-SCN-E3-CONS-R01
   dataset_id=DS-GRP-06 canonical_sha256=8ad1bc9822c99614f1385cd2797dfb633ac3ab2c39569d1ae66bbee3ff30ac42 generation_seed=202601
   fault_injection_seed=1543885356 reference_time=2026-11-27T20:00:00Z (derived_from_dataset_date(2026-11-27T20:00:00Z))
   resume_check=run_not_started
   injected: output_count=500 omitted=0 by_type={"E3_DUPLICATE_CONFLICT": 18, "E3_STALL_NAME_MISMATCH": 16, "E3_STUDENT_MAJOR_MISMATCH": 20, "E3_MENU_STALL_MISMATCH": 21}
   metrics: valid=500 quar=0 conservation=True evaluation_valid=True status=COMPLETED
-[2026-12-04T02:14:09Z] END COMPLETED
+[2026-12-15T00:25:04Z] END COMPLETED

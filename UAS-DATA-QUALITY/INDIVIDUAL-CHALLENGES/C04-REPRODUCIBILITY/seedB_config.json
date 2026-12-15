@@ -1,15 +1,29 @@
 {
   "group_id": "GRP-06",
   "members": [
-    { "nim": "3324600007", "name": "Sovia Wahyuningtyas" },
-    { "nim": "3324600016", "name": "Nicolaus Prima Dharma Nugroho" },
-    { "nim": "3324600025", "name": "Dave Benaya Walujo" },
-    { "nim": "3324600027", "name": "Zarah Berliana Erinawati" }
+    {
+      "nim": "3324600007",
+      "name": "Sovia Wahyuningtyas"
+    },
+    {
+      "nim": "3324600016",
+      "name": "Nicolaus Prima Dharma Nugroho"
+    },
+    {
+      "nim": "3324600025",
+      "name": "Dave Benaya Walujo"
+    },
+    {
+      "nim": "3324600027",
+      "name": "Zarah Berliana Erinawati"
+    }
   ],
   "dataset_id": "DS-GRP-06",
   "group_date": "2026-11-27",
   "target_records": 500,
   "generation_seed": 202701,
-  "seed_policy_note": "Uji seed B terisolasi; jangan mengganti config kelompok utama.",
-  "source_channels": ["CSV_BATCH"]
+  "seed_policy_note": "generation_seed hanya digunakan untuk membangkitkan Dataset B dan terpisah dari fault_injection_seed pada E0-E4.",
+  "source_channels": [
+    "CSV_BATCH"
+  ]
 }
